@@ -8,7 +8,7 @@
 
 | 名称 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `REMINDER_ISSUE_NUMBER` | ✅ | — | 手动创建的提醒 issue 编号，获取方式见下文「首次设置」 |
+| `REMINDER_ISSUE_NUMBER` | ✗ | `1` | 手动创建的提醒 issue 编号；留空默认 `1`（新建仓库的首个 issue 编号必然是 `1`） |
 | `COMMENT_RETENTION_DAYS` | ✗ | `7` | 旧评论保留天数；`0` = 只保留最新一条（详见「旧评论自动清理」） |
 
 ## 送达原理
@@ -22,7 +22,7 @@ workflow 使用 Actions 自动提供的 `GITHUB_TOKEN`，向你手动创建的�
 ## 初始化设置
 
 1. 在**你自己的仓库**中 **Issues → New issue**，标题随意（如「MOOC 提醒」），由**你本人**创建并提交，后续此标题会显示在你的邮件中；
-2. 记下 issue 编号（地址栏最后的数字），存为仓库 Variable：`REMINDER_ISSUE_NUMBER`；
+2. 看一眼 issue 编号（地址栏最后的数字）：是 `1` 则无需配置（默认即 `1`）；不是 `1` 时，将参数存至`REMINDER_ISSUE_NUMBER`；
 3. 确认 GitHub 账号通知设置中 **Participating and @mentions** 的邮件通知为开启状态（默认开启）。
 
 ## 提醒长什么样
