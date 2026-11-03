@@ -22,6 +22,9 @@ workflow 使用 Actions 自动提供的 `GITHUB_TOKEN`，向你手动创建的�
 ## 初始化设置
 
 1. 在**你自己的仓库**中 **Issues → New issue**，标题随意（如「MOOC 提醒」），由**你本人**创建并提交，后续此标题会显示在你的邮件中；
+
+   > Fork 或 template 创建的仓库中，Issues 功能可能被默认禁用。若仓库页面顶栏没有 **Issues** 标签，请先前往 **Settings → General → Features** 勾选 **Issues** 启用。
+
 2. 看一眼 issue 编号（地址栏最后的数字）：是 `1` 则无需配置（默认即 `1`）；不是 `1` 时，将参数存至`REMINDER_ISSUE_NUMBER`；
 3. 确认 GitHub 账号通知设置中 **Participating and @mentions** 的邮件通知为开启状态（默认开启）。
 
