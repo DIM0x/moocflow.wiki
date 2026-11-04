@@ -11,6 +11,14 @@
 | `REMINDER_ISSUE_NUMBER` | ✗ | `1` | 手动创建的提醒 issue 编号；留空默认 `1`（新建仓库的首个 issue 编号必然是 `1`） |
 | `COMMENT_RETENTION_DAYS` | ✗ | `7` | 旧评论保留天数；`0` = 只保留最新一条（详见「旧评论自动清理」） |
 
+运行环境变量（Actions 中自动提供，一般无需手动配置）：
+
+| 名称 | 来源 | 说明 |
+| --- | --- | --- |
+| `GITHUB_TOKEN` | Actions 自动注入 | 发布评论用的令牌；workflow 已声明 `permissions: issues: write` |
+| `GITHUB_REPOSITORY` | Actions 自动注入 | 仓库全名 `owner/repo` |
+| `REPO_TOKEN` / `REPO_SLUG` | 可选 | 本地运行时的通用别名（等价上面两项）；平台原生变量优先 |
+
 ## 送达原理
 
 workflow 使用 Actions 自动提供的 `GITHUB_TOKEN`，向你手动创建的提醒 issue 追加评论。由于你是该 issue 的创建者（自动成为参与者），thread 上的新评论会触发 GitHub 给你的账号发通知邮件。
