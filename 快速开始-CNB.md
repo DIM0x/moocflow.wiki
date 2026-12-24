@@ -58,7 +58,7 @@ env:
 
 > 密钥仓库默认只允许其管理员/负责人触发的流水线引用。如果定时任务提示无权读取，按 CNB 文档在密钥文件里配置 `allow_slugs` / `allow_events` / `allow_branches`。
 
-Cookie 的取法见 [[配置参考]]。如果要启用 Cookie 自动刷新，串中需包含 `STUDY_PERSIST`；CNB 上 `COOKIE_REFRESH_MODE` 只能用 `0` 或 `1`（没有 GitHub Secrets 写回能力）。
+Cookie 的取法见 [[配置参考]]。如果要启用 Cookie 自动刷新，串中需包含 `STUDY_PERSIST`；CNB 上 `COOKIE_REFRESH_MODE` 只能用 `0` 或 `1`（没有 GitHub Secrets 写回能力）。由于刷新会轮换 `STUDY_PERSIST` 且旧值立即失效，模式 `1` 不写回，自动刷新最多只生效一次、无法长期续期——Cookie 失效时请手动重新抓取并更新密钥仓库中的 `MOOC_COOKIE`。
 
 ## 4. 定时触发
 
